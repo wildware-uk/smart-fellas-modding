@@ -14,7 +14,11 @@ Calls added; scripts written for 1.0.0 to 1.11.2 work as they did. Each needs a 
 - `game.freeForAll(true, team)`: only that team's players play alone; the others stay teams.
 - `game.toolPicks(...picks)`: which of the sensor, the trap and the hand net divers may pick for
   their tool key.
-- `onAbility`'s target may now be `null` (only for an octopus's jet that met nobody).
+- `player.allow("squirt", false)` switches the octopuses' ability off for one player, as for
+  their other skills.
+- A type change: `onAbility`'s target is now `Player | null`, as an octopus's jet may meet nobody.
+  On a mode's own team it is never `null`, but a TypeScript script with strict null checks that
+  reads it in `onAbility` must now check it first. `onAbilityLand`'s target is unchanged.
 
 ## 1.11.2
 

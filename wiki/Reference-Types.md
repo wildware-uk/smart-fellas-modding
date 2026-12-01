@@ -110,11 +110,12 @@ the trap, or the hand net. New in 1.12.0.
 ## Skill
 
 ```ts
-type Skill = "dash" | "ink" | "grab" | "smell" | "shoot";
+type Skill = "dash" | "ink" | "grab" | "smell" | "shoot" | "squirt";
 ```
 
 Something a player does that a script may switch off for them alone, with player.allow(): an
-octopus's dash, ink, grab and smell, and a diver's gun ("shoot", whichever gun they carry).
+octopus's dash, ink, grab and smell, a diver's gun ("shoot", whichever gun they carry), and an
+octopus's ability a mode gave it ("squirt", new in 1.12.0).
 
 ## BotLevel
 
