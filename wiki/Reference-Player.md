@@ -269,6 +269,17 @@ setLine(text: string): void;
 Shows them alone a line under the banner, until it is changed or a round starts, or the lobby
 comes back: 0 to 80 characters, "" to clear it. It is on screen, not in chat (for game modes).
 
+### blanch
+
+```ts
+blanch(seconds: number): void;
+```
+
+Their octopus flashes white for `seconds` (0.1 to 5), the way a startled octopus blanches: on
+every player's screen, divers' too. It snaps pale at once and its own colours seep back over the
+last half second; its pose and camouflage stay as they were. Nothing happens unless they are an
+octopus in the water (for game modes). New in 1.12.0.
+
 ### setSpeed
 
 ```ts

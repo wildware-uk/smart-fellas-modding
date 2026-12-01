@@ -69,18 +69,26 @@ A team a game mode adds of its own (game.registerTeam).
 ```ts
 interface AbilitySpec {
   team: Team;
-  slot: 1 | 2;
+  slot: 1 | 2 | 3;
   name: string;
   cooldown: number;
   range: number;
   lunge?: { speed: number; metres: number };
+  energy?: number;
 }
 ```
 
-An ability a game mode gives one of its own teams (game.registerAbility). The game shows it on
-the HUD of that team's players with its key, its name and its cooldown, and aims it for them: it
-goes off only when someone they can see (not hidden, behind rock or in ink) is near the middle
-of their screen and within `range`.
+An ability a game mode gives one of its own teams, or the octopuses (game.registerAbility). The
+game shows it on the HUD of that team's players with its key, its name and its cooldown.
+
+On a team the mode added, the game aims it for them: it goes off only when someone they can see
+(not hidden, behind rock or in ink) is near the middle of their screen and within `range`.
+
+The octopuses' one ability (new in 1.12.0) is a jet of plain water from the siphon, on a key of
+its own (slot 3, the Squirt key, B unless the player changes it). It goes off wherever they aim,
+whether anyone is there or not: everyone sees and hears the jet, out to `range` metres or the first
+rock or player's body in its way. game.onAbility hears who it met, or null. It costs `energy`, and
+like ink it does nothing out of the water.
 
 ## Tool
 
@@ -89,6 +97,15 @@ type Tool = "spear" | "net" | "sensor" | "torch";
 ```
 
 A tool a diver may carry (game.loadout).
+
+## ToolPick
+
+```ts
+type ToolPick = "sensor" | "trap" | "handNet";
+```
+
+A tool a diver may pick for their tool key as a hunt starts (game.toolPicks): motion sensors,
+the trap, or the hand net. New in 1.12.0.
 
 ## Skill
 
