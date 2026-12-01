@@ -2,6 +2,24 @@
 
 What changed in the Smart Fellas scripting API, its examples and its wiki, newest first.
 
+## 1.12.0
+
+Calls added; scripts written for 1.0.0 to 1.11.2 work as they did. Each needs a game that knows API
+1.12.0.
+
+- Octopus abilities: `game.registerAbility` can give the octopuses one ability, in slot 3 (their
+  Squirt key). It is a jet of plain water that goes wherever they aim, out to its `range` or the
+  first rock or body in its way, and costs `energy`. `game.onAbility` hears who it met, or `null`.
+- `player.blanch(seconds)`: an octopus flashes white for a moment, for everyone to see.
+- `game.freeForAll(true, team)`: only that team's players play alone; the others stay teams.
+- `game.toolPicks(...picks)`: which of the sensor, the trap and the hand net divers may pick for
+  their tool key.
+- `player.allow("squirt", false)` switches the octopuses' ability off for one player, as for
+  their other skills.
+- A type change: `onAbility`'s target is now `Player | null`, as an octopus's jet may meet nobody.
+  On a mode's own team it is never `null`, but a TypeScript script with strict null checks that
+  reads it in `onAbility` must now check it first. `onAbilityLand`'s target is unchanged.
+
 ## 1.11.2
 
 Nothing changed for scripts; a fix to 1.11.1's notes.

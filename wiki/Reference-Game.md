@@ -134,7 +134,7 @@ spawn(kind: CreatureKind, x: number, y: number, z: number): Creature;
 Asks the game for a creature or food near a point within 1000 m of the map's middle, and gives
 back its handle at once. The game puts it where such a thing can be:
 - food grows on the free food spot nearest the point that suits it, if one is within 10 m
-  (crabs on sand or rock, shrimp on sand, clams on rock), and doesn't grow back once eaten;
+  (crabs on sand, rock or steel, shrimp on sand, clams on rock), and doesn't grow back once eaten;
 - a shark joins its loop round the map at the point nearest yours;
 - an eel or a groper goes beside the rock nearest the point;
 - a lionfish hovers at the point, lifted clear of any rock, and a flounder lies on the seabed
@@ -289,13 +289,17 @@ Adds to a team's score, or takes away with a negative number (for game modes).
 ### freeForAll
 
 ```ts
-freeForAll(on: boolean): void;
+freeForAll(on: boolean, team?: Team): void;
 ```
 
 Everyone plays for themselves: nobody is anyone's teammate. No names over rivals' heads, no
 shared pings, team chat or diver radio, every diver may hurt every other whatever the lobby's
 friendly fire says, and diver bots fight rival divers as well as hunting octopuses (for game
 modes).
+
+With `team` (new in 1.12.0), only that team's players play for themselves, and the other teams
+stay teams: game.freeForAll(true, "octopus") has every octopus a rival of every other, with no
+names over other octopuses' heads, while the divers hunt together as usual.
 
 ### loadout
 
@@ -307,6 +311,18 @@ What divers carry, from "spear" (the spear gun), "net" (the net gun), "sensor" (
 and "torch" (the lamp), each once, with at least one gun. With one gun only, divers get that gun
 whatever the lobby's Gun setting, and the lobby shows it as set by the mode. What they lack isn't
 on their screen. Until a script calls it, divers carry everything (for game modes).
+
+### toolPicks
+
+```ts
+toolPicks(...picks: ToolPick[]): void;
+```
+
+Which tools divers may pick for their tool key as each hunt starts, from "sensor" (motion
+sensors), "trap" and "handNet", each once, at least one. A diver whose last pick isn't among
+them gets the first that is. The picks come with "sensor" in game.loadout: a loadout without it
+has no tool key at all. Until a script calls it, divers may pick all three (for game modes). New
+in 1.12.0.
 
 ### sensorLimit
 
@@ -337,10 +353,10 @@ roundEvents(on: boolean): void;
 ```
 
 Whether the hunt has round events: once or twice a hunt something happens to everyone at once,
-such as a Tuna Rush. `false` turns them off, whatever the host chose in the lobby, and `true` turns
-them on. It counts for the events still to come, not one already under way. Until a script calls
-it, the lobby's Round events setting decides, which is on unless the host turns it off (for game
-modes).
+such as a Tuna Rush. `false` turns them off, whatever the host chose in the lobby, and `true`
+turns them on. It counts for the events still to come, not one already under way. Until a script
+calls it, the lobby's Round events setting decides, which is on unless the host turns it off
+(for game modes).
 
 ### closeTeam
 
@@ -694,11 +710,12 @@ Calls `handler` when a player is killed, with who killed them, if a player did.
 ### onAbility
 
 ```ts
-onAbility(handler: (player: Player, ability: string, target: Player) => void): void;
+onAbility(handler: (player: Player, ability: string, target: Player | null) => void): void;
 ```
 
 Calls `handler` when a player uses one of the mode's abilities (game.registerAbility), with its
-id and who it was aimed at. Its cooldown has started; a lunge, if it has one, is on its way.
+id and who it was aimed at. Its cooldown has started; a lunge, if it has one, is on its way. An
+octopus's jet gives who it met first, an octopus or a diver, or null if it met nobody (1.12.0).
 
 ### onAbilityLand
 

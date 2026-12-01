@@ -193,8 +193,11 @@ bots you leave alone stay off it.
   the other team). Until you set it, octopuses are `"held"` and divers `"respawn"`.
 - `game.setSpawn` and `game.clearSpawn` say where a team comes back.
 - `game.closeTeam(team, why)` greys out a team's Join button in the lobby; `game.openTeam` opens it.
-- `game.freeForAll(true)`: everyone plays for themselves.
+- `game.freeForAll(true)`: everyone plays for themselves. `game.freeForAll(true, "octopus")`: only
+  the octopuses do, each the others' rival, while the divers stay a team.
 - `game.loadout("diver", ...tools)`: what divers carry, from `"spear"`, `"net"`, `"sensor"` and `"torch"`.
+- `game.toolPicks(...picks)`: which tools divers may pick for their tool key, from `"sensor"`,
+  `"trap"` and `"handNet"`.
 - `game.sensorLimit(count, who?)`: how many motion sensors a diver may have out at once, 1 to 8,
   for every diver or, with `"turned"`, only for divers who were caught as octopuses this round.
 
@@ -281,6 +284,33 @@ aims it: it goes off only at someone they can see near the middle of their scree
 to your handlers. For a picture on the button, put a square PNG named after the ability's id in
 `icons/`, such as `icons/snap.png`: up to 512 KB and 1024 pixels across, and 8 in a mode. It's
 drawn round, so keep what matters away from the corners.
+
+## An ability for the octopuses
+
+A mode may give the octopuses one ability too, in slot 3: their Squirt key. It is a jet of plain
+water that goes wherever they aim, whether anyone is there or not, out to its `range` or the first rock
+or body in its way. Everyone sees and hears it. `game.onAbility` hears who it met, or `null`, and
+`player.blanch(seconds)` makes an octopus flash white for everyone to see.
+
+```ts
+// Squirt: an octopus hit by another's jet flashes white for a second.
+game.onMatchStart(() => {
+  game.registerAbility("squirt", {
+    team: "octopus",
+    slot: 3,
+    name: "Squirt",
+    cooldown: 4,
+    range: 8,
+    energy: 2,
+  });
+});
+
+game.onAbility((player, ability, target) => {
+  if (ability === "squirt" && target !== null && target.team === "octopus") {
+    target.blanch(1);
+  }
+});
+```
 
 ## Bots
 
