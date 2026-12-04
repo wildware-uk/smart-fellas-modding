@@ -14,9 +14,12 @@ understands is the one it was built with.
 
 ## What changed
 
-The newest version is **1.12.0**. It lets a mode give the octopuses an ability of their own, a jet
-of water on their Squirt key, adds `player.blanch(seconds)`, `game.toolPicks(...picks)` and a team
-for `game.freeForAll(true, team)` ([Game modes](Game-Modes.md#an-ability-for-the-octopuses)).
+The newest version is **1.13.0**. It adds `game.finalClock(on)`, a red, beating clock for a last
+stand ([Game modes](Game-Modes.md#rounds)).
+
+Version 1.12.0 let a mode give the octopuses an ability of their own, a jet of water on their Squirt
+key, and added `player.blanch(seconds)`, `game.toolPicks(...picks)` and a team for
+`game.freeForAll(true, team)` ([Game modes](Game-Modes.md#an-ability-for-the-octopuses)).
 `CHANGELOG.md` lists every version since.
 
 Version 1.8.1 had no new calls: the showcase mode, King of the Reef, uses many more of them, and the
