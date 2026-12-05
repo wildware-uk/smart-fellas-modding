@@ -76,7 +76,8 @@ game.onRoundStart(() => {
 - **You end the round** with `game.endRound(winner, why?)`. The winner is a team, one player (where
   everyone plays for themselves), or `"draw"`.
 - `game.onTimeUp` runs when the clock runs out. End the round on that tick, or it ends as a draw.
-- `game.setTimeLeft`, `game.addTime` and `game.holdClock` change the clock.
+- `game.setTimeLeft`, `game.addTime` and `game.holdClock` change the clock, and `game.finalClock`
+  how it looks.
 - `why` picks one of the game's own lines for the results, such as `"timeUp"` or `"allCaught"`. It must
   fit the winner: `"allCaught"`, `"allTurned"` and `"octopusesLeft"` are the divers' wins, `"timeUp"`
   and `"diversLeft"` the octopuses'. Leave it out and the results say the mode decided. Or say it in
@@ -125,6 +126,20 @@ function scored(): void {
 
 Call `scored()` after your own `addTeamScore` calls. `game.holdClock(true)` stops the clock instead,
 say while a vote is open, and `game.holdClock(false)` lets it run again.
+
+`game.finalClock(true)` gives the clock its final look for a last stand: it turns red and beats once
+a second on every screen, with a short warning sound, and the usual "one minute left" warning stays
+quiet. It only changes the look, so set the time too:
+
+```ts
+// The last one standing has one minute to last.
+function lastStand(): void {
+  game.setTimeLeft(60);
+  game.finalClock(true);
+}
+```
+
+Each round starts with the plain clock; `game.finalClock(false)` brings it back sooner.
 
 ## Scoring, the scoreboard and the banner
 

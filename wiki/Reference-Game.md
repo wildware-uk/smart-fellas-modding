@@ -467,6 +467,18 @@ holdClock(held: boolean): void;
 
 Holds the round's clock still, or lets it run again (for game modes).
 
+### finalClock
+
+```ts
+finalClock(on: boolean): void;
+```
+
+Gives the round's clock its final look, for a last stand: the clock turns red and beats once a
+second on every player's screen, with a short warning sound as it starts, and no "one minute
+left" warning while it shows. `false` gives the plain clock back. Only while a round is played;
+each round starts plain. It changes only the look: set the time with `setTimeLeft` (for game
+modes).
+
 ### scoreboard
 
 ```ts

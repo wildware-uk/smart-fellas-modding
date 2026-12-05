@@ -2,6 +2,15 @@
 
 What changed in the Smart Fellas scripting API, its examples and its wiki, newest first.
 
+## 1.13.0
+
+A call added; scripts written for 1.0.0 to 1.12.0 work as they did. It needs a game that knows API
+1.13.0.
+
+- `game.finalClock(on)`: the round's clock turns red and beats once a second for everyone, with a
+  short warning sound, for a last stand. The "one minute left" warning stays quiet while it shows.
+  It changes only the look: set the time with `game.setTimeLeft`. Each round starts plain.
+
 ## 1.12.0
 
 Calls added; scripts written for 1.0.0 to 1.11.2 work as they did. Each needs a game that knows API
