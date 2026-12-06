@@ -319,10 +319,10 @@ toolPicks(...picks: ToolPick[]): void;
 ```
 
 Which tools divers may pick for their tool key as each hunt starts, from "sensor" (motion
-sensors), "trap" and "handNet", each once, at least one. A diver whose last pick isn't among
-them gets the first that is. The picks come with "sensor" in game.loadout: a loadout without it
-has no tool key at all. Until a script calls it, divers may pick all three (for game modes). New
-in 1.12.0.
+sensors), "trap", "handNet" and "radar" (the food radar: a pulse that shows where food is), each
+once, at least one. A diver whose last pick isn't among them gets the first that is. The picks
+come with "sensor" in game.loadout: a loadout without it has no tool key at all. Until a script
+calls it, divers may pick all four. New in 1.12.0; "radar" new in 1.14.0.
 
 ### sensorLimit
 
