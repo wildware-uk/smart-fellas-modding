@@ -101,11 +101,11 @@ A tool a diver may carry (game.loadout).
 ## ToolPick
 
 ```ts
-type ToolPick = "sensor" | "trap" | "handNet";
+type ToolPick = "sensor" | "trap" | "handNet" | "radar";
 ```
 
 A tool a diver may pick for their tool key as a hunt starts (game.toolPicks): motion sensors,
-the trap, or the hand net. New in 1.12.0.
+the trap, the hand net or the food radar. New in 1.12.0; "radar" new in 1.14.0.
 
 ## Skill
 
