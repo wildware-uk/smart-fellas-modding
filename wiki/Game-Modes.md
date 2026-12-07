@@ -212,7 +212,7 @@ bots you leave alone stay off it.
   the octopuses do, each the others' rival, while the divers stay a team.
 - `game.loadout("diver", ...tools)`: what divers carry, from `"spear"`, `"net"`, `"sensor"` and `"torch"`.
 - `game.toolPicks(...picks)`: which tools divers may pick for their tool key, from `"sensor"`,
-  `"trap"`, `"handNet"` and `"radar"`.
+  `"trap"`, `"handNet"` and `"olfactometer"`.
 - `game.sensorLimit(count, who?)`: how many motion sensors a diver may have out at once, 1 to 8,
   for every diver or, with `"turned"`, only for divers who were caught as octopuses this round.
 
