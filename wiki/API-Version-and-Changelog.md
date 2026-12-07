@@ -14,8 +14,11 @@ understands is the one it was built with.
 
 ## What changed
 
-The newest version is **1.13.0**. It adds `game.finalClock(on)`, a red, beating clock for a last
-stand ([Game modes](Game-Modes.md#rounds)).
+The newest version is **1.15.0**. It renames the tool pick `"radar"` to `"olfactometer"` in
+`game.toolPicks`: the same tool under its new name.
+
+Version 1.13.0 added `game.finalClock(on)`, a red, beating clock for a last stand
+([Game modes](Game-Modes.md#rounds)).
 
 Version 1.12.0 let a mode give the octopuses an ability of their own, a jet of water on their Squirt
 key, and added `player.blanch(seconds)`, `game.toolPicks(...picks)` and a team for

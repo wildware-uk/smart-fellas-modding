@@ -2,6 +2,14 @@
 
 What changed in the Smart Fellas scripting API, its examples and its wiki, newest first.
 
+## 1.15.0
+
+A pick renamed. It needs a game that knows API 1.15.0.
+
+- `game.toolPicks` takes `"olfactometer"` in place of `"radar"`: the same tool, a pulse that shows
+  divers where the octopuses' food is, under its new name. `"radar"` is gone with no stand-in: a
+  script that passes it stops with an error naming the four picks.
+
 ## 1.14.0
 
 A pick added; scripts written for 1.0.0 to 1.13.0 work as they did. It needs a game that knows API
