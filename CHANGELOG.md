@@ -2,6 +2,13 @@
 
 What changed in the Smart Fellas scripting API, its examples and its wiki, newest first.
 
+## 1.16.0
+
+A pick added; scripts written for 1.15.0 work as they did. It needs a game that knows API 1.16.0.
+
+- `game.toolPicks` takes `"adrenaline"`: the adrenaline shot, which speeds up a diver's swimming and
+  reloading for a few seconds. Until a script calls `game.toolPicks`, divers may pick all five tools.
+
 ## 1.15.0
 
 A pick renamed. It needs a game that knows API 1.15.0.
