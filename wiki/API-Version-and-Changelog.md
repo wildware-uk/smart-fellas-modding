@@ -14,8 +14,11 @@ understands is the one it was built with.
 
 ## What changed
 
-The newest version is **1.15.0**. It renames the tool pick `"radar"` to `"olfactometer"` in
-`game.toolPicks`: the same tool under its new name.
+The newest version is **1.16.0**. It adds the tool pick `"adrenaline"` to `game.toolPicks`: a shot
+that speeds up a diver's swimming and reloading for a few seconds.
+
+Version 1.15.0 renamed the tool pick `"radar"` to `"olfactometer"` in `game.toolPicks`: the same tool
+under its new name.
 
 Version 1.13.0 added `game.finalClock(on)`, a red, beating clock for a last stand
 ([Game modes](Game-Modes.md#rounds)).
