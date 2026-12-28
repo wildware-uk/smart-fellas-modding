@@ -14,7 +14,11 @@ understands is the one it was built with.
 
 ## What changed
 
-The newest version is **1.16.0**. It adds the tool pick `"adrenaline"` to `game.toolPicks`: a shot
+The newest version is **1.17.0**. It adds `game.suddenDeath(on, line?)`, a round with no time limit,
+and `game.leaveOneFoodPatch()`, which leaves one patch of food on the map
+([Game modes](Game-Modes.md#rounds)).
+
+Version 1.16.0 added the tool pick `"adrenaline"` to `game.toolPicks`: a shot
 that speeds up a diver's swimming and reloading for a few seconds.
 
 Version 1.15.0 renamed the tool pick `"radar"` to `"olfactometer"` in `game.toolPicks`: the same tool

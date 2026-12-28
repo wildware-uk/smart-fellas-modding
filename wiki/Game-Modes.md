@@ -77,7 +77,7 @@ game.onRoundStart(() => {
   everyone plays for themselves), or `"draw"`.
 - `game.onTimeUp` runs when the clock runs out. End the round on that tick, or it ends as a draw.
 - `game.setTimeLeft`, `game.addTime` and `game.holdClock` change the clock, and `game.finalClock`
-  how it looks.
+  how it looks. `game.suddenDeath` plays on with no time limit.
 - `why` picks one of the game's own lines for the results, such as `"timeUp"` or `"allCaught"`. It must
   fit the winner: `"allCaught"`, `"allTurned"` and `"octopusesLeft"` are the divers' wins, `"timeUp"`
   and `"diversLeft"` the octopuses'. Leave it out and the results say the mode decided. Or say it in
@@ -140,6 +140,21 @@ function lastStand(): void {
 ```
 
 Each round starts with the plain clock; `game.finalClock(false)` brings it back sooner.
+
+`game.suddenDeath(true)` plays on when time is up: the round has no limit, "Sudden death" shows where
+the clock was, and a banner tells everyone, with your own line on it if you give one. Pair it with
+`game.leaveOneFoodPatch()`, which takes away all the food but one patch the game picks, so hungry
+octopuses have to meet there:
+
+```ts
+game.onTimeUp(() => {
+  game.suddenDeath(true, "Only one patch of food is left");
+  game.leaveOneFoodPatch();
+});
+```
+
+You then end the round with `game.endRound`. `game.suddenDeath(false)` gives the clock back, so set
+the time with it.
 
 ## Scoring, the scoreboard and the banner
 

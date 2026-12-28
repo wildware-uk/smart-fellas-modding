@@ -2,6 +2,16 @@
 
 What changed in the Smart Fellas scripting API, its examples and its wiki, newest first.
 
+## 1.17.0
+
+Two calls added; scripts written for 1.15.0 and 1.16.0 work as they did. It needs a game that knows
+API 1.17.0.
+
+- `game.suddenDeath(on, line?)`: the round goes on with no time limit. "Sudden death" shows in the
+  clock's place, and a banner tells everyone, with your own line on it if you give one.
+- `game.leaveOneFoodPatch()`: all the food goes but one patch, which the game picks, and none grows
+  anywhere else for the rest of the round.
+
 ## 1.16.0
 
 A pick added; scripts written for 1.15.0 work as they did. It needs a game that knows API 1.16.0.
